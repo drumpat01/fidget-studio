@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fidget Studio — Tactile Desk Toys</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header / Navigation -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <span class="brand-name">FIDGET STUDIO</span>
+        <span class="brand-tag">5-IN-1</span>
+      </div>
+
+      <nav class="toy-tabs" role="tablist" aria-label="Fidget toys">
+        <button class="tab-btn active" data-toy="switchboard" role="tab" aria-selected="true" title="Tactile Switchboard (1)">
+          <span class="tab-icon">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="3" y="3" width="6" height="6" rx="1.5"/>
+              <rect x="11" y="3" width="6" height="6" rx="1.5"/>
+              <rect x="3" y="11" width="6" height="6" rx="1.5"/>
+              <circle cx="14" cy="14" r="3"/>
+            </svg>
+          </span>
+          <span class="tab-label">Switchboard</span>
+          <kbd>1</kbd>
+        </button>
+
+        <button class="tab-btn" data-toy="ferrofluid" role="tab" aria-selected="false" title="Ferrofluid Magnet Dish (2)">
+          <span class="tab-icon">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="10" cy="10" r="7"/>
+              <path d="M10 5.5c2.2 0 4.5 2 4.5 4.5S12.2 14.5 10 14.5 5.5 12.5 5.5 10 7.8 5.5 10 5.5Z" fill="currentColor" fill-opacity="0.25"/>
+              <circle cx="10" cy="10" r="1.5" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="tab-label">Ferrofluid</span>
+          <kbd>2</kbd>
+        </button>
+
+        <button class="tab-btn" data-toy="pop-lab" role="tab" aria-selected="false" title="Infinite Pop & Crunch Lab (3)">
+          <span class="tab-icon">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="6.5" cy="6.5" r="2.5"/>
+              <circle cx="13.5" cy="6.5" r="2.5"/>
+              <circle cx="6.5" cy="13.5" r="2.5"/>
+              <circle cx="13.5" cy="13.5" r="2.5" stroke-dasharray="2 2"/>
+            </svg>
+          </span>
+          <span class="tab-label">Pop Lab</span>
+          <kbd>3</kbd>
+        </button>
+
+        <button class="tab-btn" data-toy="pachinko" role="tab" aria-selected="false" title="Rhythmic Pachinko & Clackers (4)">
+          <span class="tab-icon">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="10" cy="4.5" r="2" fill="currentColor"/>
+              <circle cx="6.5" cy="10" r="1.5"/>
+              <circle cx="13.5" cy="10" r="1.5"/>
+              <circle cx="10" cy="15" r="1.5"/>
+              <circle cx="4.5" cy="15" r="1.2"/>
+              <circle cx="15.5" cy="15" r="1.2"/>
+            </svg>
+          </span>
+          <span class="tab-label">Pachinko</span>
+          <kbd>4</kbd>
+        </button>
+
+        <button class="tab-btn" data-toy="safe-cracker" role="tab" aria-selected="false" title="Safe-Cracker Rotary Dial (5)">
+          <span class="tab-icon">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="10" cy="10" r="7"/>
+              <circle cx="10" cy="10" r="2.5"/>
+              <path d="M10 3v2M10 15v2M3 10h2M15 10h2"/>
+            </svg>
+          </span>
+          <span class="tab-label">Safe Dial</span>
+          <kbd>5</kbd>
+        </button>
+      </nav>
+
+      <div class="topbar-controls">
+        <div class="fidget-counter" title="Total tactile interactions this session">
+          <span class="counter-label">FIDGETS</span>
+          <span class="counter-value" id="global-counter">0000</span>
+        </div>
+
+        <button class="sound-btn" id="sound-toggle" aria-label="Toggle sound" title="Toggle Sound (M)">
+          <svg class="icon-sound-on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3 7.5h3.2L10.5 4v12l-4.3-3.5H3v-5Z"/>
+            <path d="M13.5 7a4.2 4.2 0 0 1 0 6M15.8 4.8a7.2 7.2 0 0 1 0 10.4"/>
+          </svg>
+          <svg class="icon-sound-off hidden" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3 7.5h3.2L10.5 4v12l-4.3-3.5H3v-5Z"/>
+            <path d="M13.5 7.5l4 5M17.5 7.5l-4 5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Stage -->
+    <main class="stage" id="toy-stage">
+      <!-- 1. Tactile Switchboard -->
+      <section class="toy-panel active" id="panel-switchboard" data-toy="switchboard"></section>
+
+      <!-- 2. Ferrofluid Magnet Dish -->
+      <section class="toy-panel" id="panel-ferrofluid" data-toy="ferrofluid"></section>
+
+      <!-- 3. Infinite Pop & Crunch Lab -->
+      <section class="toy-panel" id="panel-pop-lab" data-toy="pop-lab"></section>
+
+      <!-- 4. Rhythmic Pachinko & Clackers -->
+      <section class="toy-panel" id="panel-pachinko" data-toy="pachinko"></section>
+
+      <!-- 5. Safe-Cracker Rotary Dial -->
+      <section class="toy-panel" id="panel-safe-cracker" data-toy="safe-cracker"></section>
+    </main>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
